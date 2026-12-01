@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/2020/08/24/schemes-for-penalty-waivers-for-companies-llp/", "destination": "/pages/schemes-for-penalty-waivers-for-companies-llp.html" },
+    { "source": "/:slug/", "destination": "/pages/:slug.html" },
+    { "source": "/:slug", "destination": "/pages/:slug.html" }
+  ]
+}
