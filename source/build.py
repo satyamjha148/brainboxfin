@@ -154,7 +154,7 @@ def shell(title, desc, depth, path, body, topic=''):
     mega = ''.join(f'<div><h5><a href="{L(R,g[0])}">{esc(T[g[0]])}</a></h5><ul>' + ''.join(f'<li><a href="{L(R,c)}">{esc(T[c])}</a></li>' for c in g[2]) + '</ul></div>' for g in GROUPS)
     drawer_sv = ''.join((f'<details><summary>{esc(T[g[0]])}</summary>' + f'<a href="{L(R,g[0])}">Overview</a>' + ''.join(f'<a href="{L(R,c)}">{esc(T[c])}</a>' for c in g[2]) + '</details>') if g[2] else f'<a href="{L(R,g[0])}">{esc(T[g[0]])}</a>' for g in GROUPS)
     def on(p): return ' class="on"' if path.startswith(p) and p else ''
-    nav = f'''<body data-topic="{esc(topic)}"><div class="ambient"><i></i><i></i><i></i></div>
+    nav = f'''<body data-topic="{esc(topic)}"><div class="ambient" aria-hidden="true"><svg class="shape rings r1" viewBox="0 0 600 600" aria-hidden="true" data-par="-.05"><g fill="none" stroke="currentColor"><circle cx="300" cy="300" r="70"/><circle cx="300" cy="300" r="130"/><circle cx="300" cy="300" r="190"/><circle cx="300" cy="300" r="250"/><circle cx="300" cy="300" r="295" stroke-dasharray="2 8"/></g><g class="orb-spin"><circle cx="300" cy="50" r="9" class="planet"/></g><g class="orb-spin s2"><circle cx="300" cy="170" r="5" fill="currentColor"/></g></svg><i class="shape hd a" data-par=".04"></i><svg class="shape dots d1" viewBox="0 0 200 200" aria-hidden="true" data-par=".03"><defs><pattern id="dp1" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="currentColor"/></pattern></defs><rect width="200" height="200" fill="url(#dp1)"/></svg><i class="shape hd gold b" data-par="-.03"></i><svg class="shape rings r2" viewBox="0 0 600 600" aria-hidden="true" data-par=".05"><g fill="none" stroke="currentColor"><circle cx="300" cy="300" r="70"/><circle cx="300" cy="300" r="130"/><circle cx="300" cy="300" r="190"/><circle cx="300" cy="300" r="250"/><circle cx="300" cy="300" r="295" stroke-dasharray="2 8"/></g><g class="orb-spin"><circle cx="300" cy="50" r="9" class="planet"/></g><g class="orb-spin s2"><circle cx="300" cy="170" r="5" fill="currentColor"/></g></svg><i class="shape hd c" data-par="-.04"></i><svg class="shape dots d2" viewBox="0 0 200 200" aria-hidden="true" data-par="-.03"><defs><pattern id="dp2" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="currentColor"/></pattern></defs><rect width="200" height="200" fill="url(#dp2)"/></svg><i class="shape qc d" data-par=".03"></i></div>
 <div class="topbar"><div class="wrap"><div class="l"><span><a href="mailto:{EMAIL}">{EMAIL}</a></span><span>{CITIES}</span></div><span><i class="dot"></i>24 / 7 · 365 days</span></div></div>
 <header class="nav"><div class="wrap"><div class="nav-in">
 <a class="brand" href="{R}index.html" aria-label="Brainbox home">{MARK}<span>Brainbox<small>Consultancy</small></span></a>
@@ -191,11 +191,11 @@ def rv(i=0): return f' rv" style="--d:{i*0.08:.2f}s'
 def svc_card(slug, R, i=0, cls='', desc=None):
     g = GICON.get(slug, GICON.get(PARENT.get(slug,''),'reg'))
     d = desc if desc is not None else first_p(read(slug))
-    return f'<a class="card rv {cls}" style="--d:{i*0.07:.2f}s" href="{L(R,slug)}"><div class="ico">{ico(g)}</div><h3>{esc(T[slug])}</h3><p>{esc(d)}</p><span class="more">Explore {ARROW}</span></a>'
+    return f'<a class="card rv {cls}" style="--d:{i*0.07:.2f}s" href="{L(R,slug)}"><span class="wm" aria-hidden="true">{ico(g)}</span><div class="top"><div class="ico">{ico(g)}</div><span class="num">{i+1:02d}</span></div><h3>{esc(T[slug])}</h3><p>{esc(d)}</p><span class="more">Explore {ARROW}</span></a>'
 
 def phero(title, crumbs, lead=''):
     cr = '<a href="@@">Home</a>' + ''.join(f'<span>{c}</span>' for c in crumbs)
-    return f'<section class="phero"><div class="phero-art" aria-hidden="true">{MARK}</div><div class="wrap"><nav class="crumbs rv">{cr}</nav><h1 class="rv" style="--d:.08s">{title}</h1>{f"<p class=lead>{lead}</p>" if lead else ""}</div></section>'
+    return f'<section class="phero"><div class="wrap"><div class="pbanner"><div class="phero-art" aria-hidden="true">{MARK}</div><i class="orb o1"></i><i class="orb o2"></i><nav class="crumbs">{cr}</nav><h1>{title}</h1>{f"<p class=lead>{lead}</p>" if lead else ""}</div></div></section>'
 
 # ---------- pages ----------
 def home():
@@ -208,40 +208,34 @@ def home():
     tests = parse_tests()
     tc = ''.join(f'<div class="tcard rv" style="--d:{i*.1:.1f}s"><div class="q">“</div><div class="stars">★★★★★</div><h3>{esc(t[0])}</h3><p>{esc(t[2])}</p><div class="who"><i>{esc(t[3][0])}</i><div>{esc(t[3])}<small>{esc(t[1])}</small></div></div></div>' for i, t in enumerate(tests))
     body = f'''
-<section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy"><span class="eyebrow rv">Financial &amp; corporate consultancy · Since 2010</span>
-<div class="slides-t rv">
-<div class="st on"><h1>Team of <em>trusted</em> and experienced professionals</h1><p class="lead">We bring the proper people along to challenge established thinking and drive transformation.</p></div>
-<div class="st"><h1>We build <em>customer centric</em> culture</h1><p class="lead">Start creating your own reality today with startup and you'll see the results shortly! Make your dreams come true and be successful!</p></div>
-<div class="st"><h1>We take client <em>confidentiality</em> very seriously</h1><p class="lead">We bring the right people together to challenge established thinking and drive transformation.</p></div></div>
-<div class="cta-row rv"><a class="btn btn-p" href="pages/contact.html">Hire us {ARROW}</a><a class="btn btn-g" href="pages/testimonials-from-our-valued-clients.html">Read More</a></div>
-<div class="dots rv" role="tablist" aria-label="Slides"><button class="on" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div></div>
-<div class="hero-viz rv" style="--d:.15s">
-<div class="sl on"><img src="assets/img/slider1.jpg" alt="Team of trusted and experienced professionals" style="object-position:46% 20%"></div>
-<div class="sl brand-sl"><div class="grad"></div>{MARK}<p>Customer centric.<br>Built on trust.</p></div>
-<div class="sl"><img src="assets/img/slider3.jpg" alt="Client confidentiality" style="object-position:82% 20%" loading="lazy"></div>
-<div class="chip a"><div><b>2010</b><small>Established</small></div></div>
-<div class="chip b"><div><b>24 / 7</b><small>365 days</small></div></div></div></div>
-<div class="wrap"><div class="vals">
-<div class="val rv"><div class="n">01</div><h3>Team of trusted and experienced professionals</h3><p>We bring the proper people along to challenge established thinking and drive transformation.</p><a href="pages/about.html">Read More {ARROW}</a></div>
-<div class="val rv" style="--d:.1s"><div class="n">02</div><h3>We build customer centric culture</h3><p>Start creating your own reality today with startup and you'll see the results shortly! Make your dreams come true and be successful!</p><a href="pages/start-up-services.html">Read More {ARROW}</a></div>
-<div class="val rv" style="--d:.2s"><div class="n">03</div><h3>We take client confidentiality very seriously</h3><p>We bring the right people together to challenge established thinking and drive transformation.</p><a href="pages/about.html">Read More {ARROW}</a></div>
+<section class="hcar" aria-roledescription="carousel" aria-label="Brainbox highlights"><div class="hc-view"><div class="hc-track">
+<article class="hc on"><div class="hc-photo"><img src="assets/img/slider1.jpg" alt="Team of trusted and experienced professionals" style="object-position:46% 18%"></div><div class="hc-copy"><span class="eyebrow">Since 2010</span><h1>Team of <em>trusted</em> and experienced professionals</h1><p class="lead">We bring the proper people along to challenge established thinking and drive transformation.</p><div class="cta-row"><a class="btn btn-gold" href="pages/contact.html">Hire us {ARROW}</a><a class="btn btn-ol" href="pages/testimonials-from-our-valued-clients.html">Read More</a></div></div></article>
+<article class="hc warm"><div class="hc-photo hc-brand"><i></i><i></i><i></i>{MARK}</div><div class="hc-copy"><span class="eyebrow">Customer first</span><h1>We build <em>customer centric</em> culture</h1><p class="lead">Start creating your own reality today with startup and you'll see the results shortly! Make your dreams come true and be successful!</p><div class="cta-row"><a class="btn btn-dark" href="pages/contact.html">Hire us {ARROW}</a><a class="btn btn-ol2" href="pages/start-up-services.html">Read More</a></div></div></article>
+<article class="hc"><div class="hc-photo"><img src="assets/img/slider3.jpg" alt="Client confidentiality" style="object-position:86% 18%" loading="lazy"></div><div class="hc-copy"><span class="eyebrow">Confidential</span><h1>We take client <em>confidentiality</em> very seriously</h1><p class="lead">We bring the right people together to challenge established thinking and drive transformation.</p><div class="cta-row"><a class="btn btn-gold" href="pages/contact.html">Hire us {ARROW}</a><a class="btn btn-ol" href="pages/about.html">Read More</a></div></div></article>
+</div></div>
+<div class="wrap hc-ctrl"><div class="hc-dots" role="tablist"><button class="on" aria-label="Slide 1"><i></i></button><button aria-label="Slide 2"><i></i></button><button aria-label="Slide 3"><i></i></button></div>
+<div class="hc-facts"><span><b>2010</b> Established</span><span><b>4</b> Cities</span><span><b>24/7</b> 365 days</span></div>
+<div class="hc-arrows"><button class="prev" aria-label="Previous slide">{ARROW}</button><button class="next" aria-label="Next slide">{ARROW}</button></div></div></section>
+<section class="pillars"><div class="wrap"><div class="vals">
+<div class="val rv"><span class="vi">{ico("structure")}</span><h3>Team of trusted and experienced professionals</h3><p>We bring the proper people along to challenge established thinking and drive transformation.</p><a href="pages/about.html">Read More {ARROW}</a></div>
+<div class="val rv" style="--d:.1s"><span class="vi">{ico("start")}</span><h3>We build customer centric culture</h3><p>Start creating your own reality today with startup and you'll see the results shortly! Make your dreams come true and be successful!</p><a href="pages/start-up-services.html">Read More {ARROW}</a></div>
+<div class="val rv" style="--d:.2s"><span class="vi">{ico("ip")}</span><h3>We take client confidentiality very seriously</h3><p>We bring the right people together to challenge established thinking and drive transformation.</p><a href="pages/about.html">Read More {ARROW}</a></div>
 </div></div></section>
 <div class="marquee" aria-hidden="true"><div>{marquee}</div></div>
 <section><div class="wrap"><div class="sec-h"><div><span class="eyebrow rv">What we offer</span><h2 class="rv">Everything your business needs, <em>in one place</em></h2></div><a class="btn btn-g rv" href="pages/our-services.html">All services {ARROW}</a></div>
-<div class="grid">{cards}</div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="stats rv">
-<div class="stat"><b data-count="2010" data-from="1990">2010</b><span>Year established</span></div>
-<div class="stat"><b data-count="4">4</b><span>Offices across India</span></div>
-<div class="stat"><b data-count="9">9</b><span>Service areas</span></div>
-<div class="stat"><b>24/7</b><span>365 days of support</span></div></div></div></section>
-<section style="padding-top:0"><div class="wrap split"><div><span class="eyebrow rv">About</span><h2 class="rv" style="margin-top:18px">Brainebox Consultancy, <em>established in 2010</em></h2>
+<div class="grid bento">{cards}</div></div></section>
+<section class="dark-sec"><div class="wrap"><i class="orb o1"></i><i class="orb o2"></i><div class="stats">
+<div class="stat rv"><b data-count="2010" data-from="1990">2010</b><span>Year established</span></div>
+<div class="stat rv" style="--d:.1s"><b data-count="4">4</b><span>Offices across India</span></div>
+<div class="stat rv" style="--d:.2s"><b data-count="9">9</b><span>Service areas</span></div>
+<div class="stat rv" style="--d:.3s"><b>24/7</b><span>365 days of support</span></div></div></div></section>
+<section><div class="wrap split"><div><span class="eyebrow rv">About</span><h2 class="rv" style="margin-top:18px">Brainebox Consultancy, <em>established in 2010</em></h2>
 <p class="rv">Brainebox Consultancy, established in 2010, is an integrated service consultancy firm focussed on Financial and Accountancy Services, Corporate Laws, Securities Laws, Inbound and Outbound Investment, Legal Due Diligence, Transaction documents, Joint Ventures, Foreign Collaborations, Technology Transfers, Mergers and Acquisitions, Listings and Capital Market Transactions.</p>
 <a class="btn btn-p rv" style="margin-top:28px" href="pages/about.html">More about us {ARROW}</a></div>
-<div class="about-art rv"><img src="assets/img/slider1.jpg" alt="Brainbox team" loading="lazy" style="object-position:46% 20%"><div class="badge">{MARK}<span>Headquartered in Bangalore<small>Delhi · Dehradun · Bhubaneshwar</small></span></div></div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sec-h"><div><span class="eyebrow rv">Clients</span><h2 class="rv">Testimonials from our <em>valued clients</em></h2></div><a class="btn btn-g rv" href="pages/testimonials-from-our-valued-clients.html">See all {ARROW}</a></div><div class="tests">{tc}</div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="band rv"><img class="bandbg" src="assets/img/slider3.jpg" alt="" loading="lazy"><h2>Let’s deliver the <em>right solution</em> for your business.</h2><div class="cta-row"><a class="btn btn-p" href="pages/contact.html">Contact us {ARROW}</a><a class="btn btn-g" href="mailto:{EMAIL}">Call us / Email</a></div></div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sec-h"><div><span class="eyebrow rv">Latest news</span><h2 class="rv">From the <em>blog</em></h2></div><a class="btn btn-g rv" href="pages/blog.html">All posts {ARROW}</a></div>{post_card(R)}</div></section>'''
+<div class="duo rv"><div class="about-art"><img src="assets/img/slider1.jpg" alt="Brainbox team" loading="lazy" style="object-position:46% 20%"></div><div class="about-art b2"><img src="assets/img/slider3.jpg" alt="Brainbox professional" loading="lazy" style="object-position:84% 20%"></div><div class="badge">{MARK}<span>Headquartered in Bangalore<small>Delhi · Dehradun · Bhubaneshwar</small></span></div></div></div></section>
+<section class="mint-sec"><div class="wrap"><div class="sec-h"><div><span class="eyebrow rv">Clients</span><h2 class="rv">Testimonials from our <em>valued clients</em></h2></div><a class="btn btn-g rv" href="pages/testimonials-from-our-valued-clients.html">See all {ARROW}</a></div><div class="tests">{tc}</div></div></section>
+<section style="padding-bottom:0"><div class="wrap"><div class="band rv"><img class="bandbg" src="assets/img/slider3.jpg" alt="" loading="lazy"><div class="bt"><h2>Let’s deliver the <em>right solution</em> for your business.</h2><div class="cta-row"><a class="btn btn-gold" href="pages/contact.html">Contact us {ARROW}</a><a class="btn btn-ol" href="mailto:{EMAIL}">Call us / Email</a></div></div></div></div></section>
+<section><div class="wrap"><div class="sec-h"><div><span class="eyebrow rv">Latest news</span><h2 class="rv">From the <em>blog</em></h2></div><a class="btn btn-g rv" href="pages/blog.html">All posts {ARROW}</a></div>{post_card(R)}</div></section>'''
     write('', shell('Brainbox Consultancy — Financial, Corporate & Compliance Services', 'Brainbox Consultancy, established in 2010, is an integrated service consultancy firm focussed on Financial and Accountancy Services, Corporate Laws and Securities Laws.', 0, '', body))
 
 def post_card(R):
