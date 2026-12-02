@@ -697,3 +697,9 @@ footer .brand svg{height:56px;filter:none}
 footer .brand{font-size:28px}
 footer .brand small{color:rgba(255,255,255,.6)}
 @media (max-width:640px){.brand{font-size:23px;gap:11px}.brand svg{height:42px}.brand small{font-size:10.5px}}
+
+/* ---- v7: sticky nav fix + typewriter ---- */
+html,body{overflow-x:clip}
+.nav{position:sticky;top:12px}
+
+.phero{padding-bottom:clamp(20px,2.5vw,32px)}.layout{padding-top:0}

@@ -1,5 +1,11 @@
 (function(){
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  function top0(){scrollTo({top:0,left:0,behavior:'instant'})}
+  if(!location.hash)top0();
+  addEventListener('beforeunload',top0);
+  addEventListener('pageshow',function(e){if(e.persisted&&!location.hash)top0()});
   var d=document,root=d.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // ambient shapes: gentle parallax ("gravity")
   var sh=[].slice.call(d.querySelectorAll('.ambient [data-par]'));
   if(sh.length&&!reduce){var pt=false;function par(){pt=false;var y=scrollY;sh.forEach(function(el){el.style.translate='0 '+(y*parseFloat(el.dataset.par)).toFixed(1)+'px'})}
