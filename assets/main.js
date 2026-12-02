@@ -73,7 +73,7 @@
   var f=d.querySelector('#cform');
   if(f){f.addEventListener('submit',function(e){e.preventDefault();var g=function(n){return f.elements[n].value.trim()};
     var body='Name: '+g('first')+' '+g('last')+'\nEmail: '+g('email')+'\nPhone: '+g('phone')+'\nCompany: '+g('company')+'\n\n'+g('message');
-    location.href='mailto:contact@brainboxfin.com?subject='+encodeURIComponent('Enquiry from '+g('first')+' '+g('last'))+'&body='+encodeURIComponent(body)});
+    location.href='mailto:Contact@brainboxfin.com?subject='+encodeURIComponent('Enquiry from '+g('first')+' '+g('last'))+'&body='+encodeURIComponent(body)});
     var wb=d.querySelector('#cwa');
     if(wb)wb.addEventListener('click',function(e){e.preventDefault();var g=function(n){return f.elements[n].value.trim()};
       var m='Hi Brainbox Consultancy, this is '+(g('first')+' '+g('last')).trim()+(g('company')?' from '+g('company'):'')+'. '+g('message');

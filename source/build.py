@@ -3,10 +3,10 @@ import os, re, shutil, html
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 C = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'content'); D = os.path.abspath(ROOT)  # output straight into project root (Vercel serves root index.html)
 SITE = 'https://brainboxfin.com'
-EMAIL = 'contact@brainboxfin.com'
+EMAIL = 'Contact@brainboxfin.com'
 LINKEDIN = 'https://www.linkedin.com/company/brainbox-consultancy'
 CITIES = 'Delhi, Bangalore, Dehradun, Bhubaneshwar'
-WA_NUMBER = '91XXXXXXXXXX'   # <-- REPLACE with the real WhatsApp number: country code + number, digits only
+WA_NUMBER = '918105373897'   # country code + number, digits only
 
 ICONS = {
  'structure':'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -301,12 +301,12 @@ def service(slug):
 def services_hub():
     R = '../'
     cards = ''.join(svc_card(g[0], R, i, 'wide' if i == 0 else '') for i, g in enumerate(GROUPS))
-    body = phero('Our <em>Services</em>', ['Our Services']) + f'<div class="wrap" style="padding-bottom:100px"><div class="grid">{cards}</div></div>'
+    body = phero('Our <em>Services</em>', ['Our Services']) + f'<div class="wrap" style="padding-bottom:56px"><div class="grid">{cards}</div></div>'
     write('our-services', shell('Our Services — Brainbox Consultancy', 'Business structuring, registrations, audit, post incorporation, IPR, start-up, KPO and other services.', 1, 'our-services/', fix_links(body, R)))
 
 def blog():
     R = '../'
-    body = phero('The <em>Blog</em>', ['Blog']) + f'<div class="wrap" style="padding-bottom:100px">{post_card(R)}</div>'
+    body = phero('The <em>Blog</em>', ['Blog']) + f'<div class="wrap" style="padding-bottom:56px">{post_card(R)}</div>'
     write('blog', shell('Blog — Brainbox Consultancy', 'News and updates from Brainbox Consultancy.', 1, 'blog/', fix_links(body, R)))
     R = '../'; b = clean_prose(read(POST_SLUG))
     page = phero(esc(POST_TITLE), [f'<a href="@@blog">Blog</a>', 'Aug 24, 2020']) + f'<div class="wrap layout"><div class="prose rv"><div class="meta" style="margin-bottom:6px"><span>Aug 24, 2020</span><span>Companies Act and SEBI</span></div>{b}</div><aside class="aside">{cta_box("compliance", R)}</aside></div>'
@@ -315,7 +315,7 @@ def blog():
 def testimonials():
     R = '../'
     tc = ''.join(f'<div class="tcard rv" style="--d:{i*.1:.1f}s"><div class="q">“</div><div class="stars">★★★★★</div><h3>{esc(t[0])}</h3><p>{esc(t[2])}</p><div class="who"><i>{esc(t[3][0])}</i><div>{esc(t[3])}<small>{esc(t[1])}</small></div></div></div>' for i, t in enumerate(parse_tests()))
-    body = phero('Testimonials from our <em>valued clients</em>', ['Testimonials']) + f'<div class="wrap" style="padding-bottom:100px"><div class="tests">{tc}</div><div style="margin-top:40px"><a class="btn btn-p" href="mailto:{EMAIL}?subject=My%20testimonial">Submit Your Testimonial {ARROW}</a></div></div>'
+    body = phero('Testimonials from our <em>valued clients</em>', ['Testimonials']) + f'<div class="wrap" style="padding-bottom:56px"><div class="tests">{tc}</div><div style="margin-top:40px"><a class="btn btn-p" href="mailto:{EMAIL}?subject=My%20testimonial">Submit Your Testimonial {ARROW}</a></div></div>'
     write('testimonials-from-our-valued-clients', shell('Testimonials — Brainbox Consultancy', 'Testimonials from our valued clients.', 1, 'testimonials-from-our-valued-clients/', fix_links(body, R)))
 
 def contact():
@@ -332,8 +332,8 @@ def contact():
 <div class="fld"><label for="message">Comment or Message *</label><textarea id="message" name="message" required></textarea></div>
 <div class="acts"><button class="btn btn-p" type="submit">Submit {ARROW}</button><button class="btn btn-g" id="cwa" type="button">Send on WhatsApp</button></div>
 <p class="note">Submit opens a ready-to-send email to {EMAIL}.</p></form>'''
-    body = phero('Contact <em>Us</em>', ['Contact Us'], 'Let’s deliver the right solution for your business.') + f'<div class="wrap" style="padding-bottom:100px"><div class="cgrid"><div class="cinfo">{info}</div>{form}</div></div>'
-    write('contact', shell('Contact Us — Brainbox Consultancy', 'Bangalore, Delhi, Dehradun, Bhubaneshwar. contact@brainboxfin.com', 1, 'contact/', fix_links(body, R)))
+    body = phero('Contact <em>Us</em>', ['Contact Us'], 'Let’s deliver the right solution for your business.') + f'<div class="wrap" style="padding-bottom:56px"><div class="cgrid"><div class="cinfo">{info}</div>{form}</div></div>'
+    write('contact', shell('Contact Us — Brainbox Consultancy', 'Bangalore, Delhi, Dehradun, Bhubaneshwar. Contact@brainboxfin.com', 1, 'contact/', fix_links(body, R)))
 
 if __name__ == '__main__':
     assert os.path.isdir(C) and os.listdir(C), 'content folder missing: ' + C

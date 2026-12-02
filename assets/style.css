@@ -674,3 +674,26 @@ body{position:relative;background:
 .hd{background:linear-gradient(180deg,rgba(15,147,139,.09),rgba(15,147,139,.015))}
 .hd.a{left:-3vw;transform:rotate(-8deg)}
 .hd.gold{background:linear-gradient(180deg,rgba(244,183,64,.2),rgba(244,183,64,.03))}
+
+/* ---- v6.1: tighter vertical rhythm ---- */
+section{padding:clamp(36px,4.5vw,64px) 0}
+.sec-h{margin-bottom:clamp(22px,3vw,36px)}
+.dark-sec{margin-top:clamp(8px,2vw,24px)}
+.dark-sec .wrap{padding:clamp(26px,3.6vw,48px)}
+.dark-sec .stat{padding:28px 26px}
+.marquee{margin-top:clamp(36px,5vw,56px)}
+.pillars{padding-top:clamp(28px,4vw,48px)}
+.layout{padding-bottom:clamp(36px,5vw,64px)}
+.hcar{padding-bottom:0}
+footer{margin-top:clamp(24px,4vw,48px)}
+footer{border-radius:0!important}
+
+/* ---- v6.2: bigger, more prominent logo ---- */
+.brand{gap:14px;font-size:26px;letter-spacing:-.03em}
+.brand svg{height:50px;filter:drop-shadow(0 6px 10px rgba(15,147,139,.22))}
+.brand small{font-size:11.5px;letter-spacing:.24em;margin-top:-2px;color:var(--teal-d)}
+.nav-in{padding:12px 14px 12px 24px}
+footer .brand svg{height:56px;filter:none}
+footer .brand{font-size:28px}
+footer .brand small{color:rgba(255,255,255,.6)}
+@media (max-width:640px){.brand{font-size:23px;gap:11px}.brand svg{height:42px}.brand small{font-size:10.5px}}
